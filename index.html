@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pub Beautiful — Birreria artigianale e paninoteca ad Aosta</title>
+    <meta
+      name="description"
+      content="Scopri le 10 spine di birra artigianale in rotazione al Pub Beautiful di Aosta e i panini gourmet da abbinare."
+    />
+    <meta name="theme-color" content="#141414" />
+    <link rel="icon" href="assets/logo.svg" />
+    <link rel="preload" href="assets/oswald.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body id="home">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.7" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19" /></symbol>
+      <symbol id="burger" viewBox="0 0 24 24">
+        <path
+          d="M2 10C2 0 22 0 22 10ZM2 17H22Q22 21 18 21H6Q2 21 2 17ZM2 13.5H8L11 15L14 13.5H22M9 7h.2M14 6h.2"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div id="progress"></div>
+      <div class="wrap bar">
+        <a class="brand" href="#home"><img src="assets/logo.svg" alt="" />Pub Beautiful</a>
+        <nav id="nav" aria-label="Principale">
+          <a href="#taplist">Le 10 spine</a><a href="#paninoteca">Paninoteca</a
+          ><a href="#atmosfera">Atmosfera</a><a href="#info">Contatti</a>
+        </nav>
+        <a class="map" href="https://maps.google.com/?q=Pub+Beautiful+Aosta" aria-label="Dove siamo"
+          ><svg><use href="#pin" /></svg><span>Dove siamo</span></a
+        >
+        <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="scene">
+          <img src="assets/hero.webp" alt="" fetchpriority="high" />
+          <video hidden autoplay muted loop playsinline poster="assets/hero.webp"></video>
+        </div>
+        <div class="wrap intro">
+          <div class="label">Birreria &amp; paninoteca · Aosta</div>
+          <h1>10 spine.<br /><em>Zero routine.</em></h1>
+          <p>
+            L’unico pub ad Aosta con <strong>10 spine di birra artigianale</strong> in continua rotazione
+            e panini gourmet.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#taplist"
+              >Scopri le spine <svg><use href="#arrow" /></svg
+            ></a>
+            <a class="btn outline" href="#paninoteca"
+              ><svg><use href="#burger" /></svg>Paninoteca</a
+            >
+          </div>
+        </div>
+        <div class="wrap bottom">
+          <a href="#taplist" class="scroll"
+            ><svg><use href="#arrow" /></svg>Scorri</a
+          >
+          <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true">
+            <defs><path id="ring" d="M65 65m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0" /></defs>
+            <circle cx="65" cy="65" r="62" />
+            <circle cx="65" cy="65" r="42" />
+            <text>
+              <textPath href="#ring" textLength="288">BIRRA ARTIGIANALE ★ VALLE D’AOSTA ★</textPath>
+            </text>
+            <path
+              stroke-width="2"
+              d="M29 77L48 54L55 61L67 41L82 64L88 57L101 77M44 77L55 61M67 41L63 61L70 56L75 63M73 77L82 64M45 83H85M53 88H77"
+            />
+          </svg>
+        </div>
+      </section>
+      <section class="wrap block" id="taplist">
+        <div class="row">
+          <h2>Le 10 spine</h2>
+          <span class="live">Taplist live</span>
+        </div>
+        <div id="filters" role="group" aria-label="Filtra per stile"></div>
+        <div id="taps" class="grid" aria-live="polite"></div>
+      </section>
+      <section class="wrap block" id="paninoteca">
+        <div class="label">Dalla cucina</div>
+        <h2>La paninoteca</h2>
+        <div class="grid" id="food"></div>
+      </section>
+      <section class="wrap block" id="atmosfera">
+        <div class="label">Pub Beautiful</div>
+        <h2>L’atmosfera del pub</h2>
+        <div class="grid" id="gallery"></div>
+      </section>
+    </main>
+    <footer id="info">
+      <div class="wrap">
+        <h2>Vieni a trovarci</h2>
+        <p>Aosta, Valle d’Aosta · Tutti i giorni dalle 17:30 all’01:00</p>
+        <div class="actions">
+          <a class="btn" href="https://maps.google.com/?q=Pub+Beautiful+Aosta"
+            ><svg><use href="#pin" /></svg>Apri la mappa</a
+          >
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button id="close" aria-label="Chiudi">×</button>
+      <div id="detail"></div>
+    </dialog>
+  </body>
+</html>
